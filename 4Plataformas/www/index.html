@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="css/index.css">
+        <title>Hello World</title>
+    </head>
+    <body>
+        <script src="https://unpkg.com/kaplay@3001.0.9/dist/kaboom.js"></script>
+        <div>
+            <script>
+    
+                // Starts a new game
+                kaplay();
+                
+                // Load a bean
+                loadBean();
+                
+                setGravity(1600);
+                
+                const VELOC = 400;
+                const JUMP_FORCE = 700;
+                
+                let direcao = 1;
+                
+                // Add the bean
+                const bean = add([
+                    sprite("bean"), // add sprite
+                    pos(center()), // set position, center of the screen
+                    scale(2), // set scale
+                    anchor("center"), // set anchor, pivot
+                    area(), 
+                    body()
+                ]);
+                
+                add([
+                    rect(width(), 48),
+                    pos(0, height() - 48),
+                    area(),
+                    body({isStatic: true})
+                ])
+                
+                add([
+                    rect(48, height()-200),
+                    pos(0, 200),
+                    area(),
+                    body({isStatic: true}),
+                    "parede"
+                ])
+                add([
+                    rect(48, height()-200),
+                    pos(width()-48, 200),
+                    area(),
+                    body({isStatic: true}),
+                    "parede"
+                ])
+                
+                // Add the text
+                add([
+                    text("Hello, KAWORLD!"), // add text
+                    pos(center().add(0, -80)), // set position
+                    anchor("center"), // set anchor, pivot
+                ]);
+                
+                // Run a function every frame
+                onUpdate(() => {
+                   // if (bean.isGrounded()) {
+                        bean.move(VELOC * direcao, 0)
+                   // }
+                });
+                
+                bean.onCollide("parede", ()=>{
+                   direcao *= -1;
+                });
+                
+                bean.onUpdate(()=>{
+                    setCamPos(bean.pos);
+                })
+                
+                 function jump() {
+                        // these 2 functions are provided by body() component
+                        if (bean.isGrounded()) {
+                            bean.jump(JUMP_FORCE);
+                        }
+                    }
+                
+                onClick(jump);
+                
+                </script>
+        </div>
+      
+        <script src="cordova.js"></script>
+        <script src="js/index.js"></script>
+    </body>
+</html>
